@@ -1,0 +1,178 @@
+/* =====================
+   Base
+===================== */
+body {
+  margin: 0;
+  padding: 8px;
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f6f7fb;
+  color: #2f3542;
+}
+
+/* =====================
+   Header
+===================== */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  background: #2f3542;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+#toggle {
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  background: #ffa502;
+  color: #2f3542;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+#toggle:hover {
+  background: #ffbe4d;
+}
+
+#toggle:active {
+  transform: scale(0.97);
+}
+
+/* =====================
+   Sections
+===================== */
+.section {
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #57606f;
+  margin-bottom: 6px;
+}
+
+/* =====================
+   Items
+===================== */
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* =====================
+   Item Button
+===================== */
+.item-btn {
+  font-size: 12px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #2f3542;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  transition:
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.08s ease;
+}
+
+.item-btn:hover {
+  background: #e8f0ff;
+  box-shadow:
+    0 0 0 2px #4c7dff,
+    0 4px 10px rgba(76, 125, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+
+.item-btn:active {
+  transform: scale(0.96);
+}
+
+/* =====================
+   Scroll (많아질 경우 대비)
+===================== */
+#wrapper {
+  max-height: 1000px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+#wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+#wrapper::-webkit-scrollbar-thumb {
+  background: #ced6e0;
+  border-radius: 3px;
+}
+
+
+/* 초기 버전 스타일 */
+
+/* body {
+  margin: 0;
+  padding: 8px;
+  width: 360px;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #f5f6fa;
+}
+
+.section {
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 12px;
+  font-weight: bold;
+  color: #2f3542;
+  margin-bottom: 4px;
+}
+
+.items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.item-btn {
+  font-size: 11px;
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.item-btn:hover {
+  background: #dfe4ea;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  background: #2f3542;
+  color: #fff;
+  font-size: 12px;
+}
+
+#close {
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+} */
