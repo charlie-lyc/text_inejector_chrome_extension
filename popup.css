@@ -53,33 +53,37 @@ body {
 }
 
 .section-title {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: #57606f;
-  margin-bottom: 6px;
+  color: #3d4852;
+  margin-bottom: 8px;
 }
 
 /* =====================
    Items
 ===================== */
 .items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2열 고정 */
+  gap: 8px;
 }
 
 /* =====================
    Item Button
 ===================== */
 .item-btn {
-  font-size: 12px;
-  padding: 6px 10px;
-  border: none;
-  border-radius: 6px;
+  font-size: 13px;              /* 12 → 13 */
+  font-weight: 600;             /* 더 또렷하게 */
+  line-height: 1.4;
+  padding: 10px 8px;
+  border-radius: 8px;
+  border: 1px solid #e1e5ee;    /* 선 추가로 선명도 ↑ */
   background: #ffffff;
-  color: #2f3542;
+  color: #1e272e;               /* 약간 더 진하게 */
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  word-break: keep-all;         /* 한글 줄바꿈 개선 */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition:
     background 0.15s ease,
     box-shadow 0.15s ease,
@@ -87,10 +91,9 @@ body {
 }
 
 .item-btn:hover {
-  background: #e8f0ff;
-  box-shadow:
-    0 0 0 2px #4c7dff,
-    0 4px 10px rgba(76, 125, 255, 0.25);
+  background: #eaf1ff;
+  border-color: #4c7dff;
+  box-shadow: 0 0 0 2px rgba(76, 125, 255, 0.2);
   transform: translateY(-1px);
 }
 
@@ -102,6 +105,7 @@ body {
 /* =====================
    Scroll (많아질 경우 대비)
 ===================== */
+/* 
 #wrapper {
   max-height: 1000px;
   overflow-y: auto;
@@ -115,64 +119,5 @@ body {
 #wrapper::-webkit-scrollbar-thumb {
   background: #ced6e0;
   border-radius: 3px;
-}
-
-
-/* 초기 버전 스타일 */
-
-/* body {
-  margin: 0;
-  padding: 8px;
-  width: 360px;
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  background: #f5f6fa;
-}
-
-.section {
-  margin-bottom: 8px;
-}
-
-.section-title {
-  font-size: 12px;
-  font-weight: bold;
-  color: #2f3542;
-  margin-bottom: 4px;
-}
-
-.items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
-.item-btn {
-  font-size: 11px;
-  padding: 4px 6px;
-  border: none;
-  border-radius: 4px;
-  background: #ffffff;
-  cursor: pointer;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-}
-
-.item-btn:hover {
-  background: #dfe4ea;
-}
-
-.panel-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 8px;
-  background: #2f3542;
-  color: #fff;
-  font-size: 12px;
-}
-
-#close {
-  background: none;
-  border: none;
-  color: #fff;
-  cursor: pointer;
-  font-size: 14px;
-} */
+} 
+*/

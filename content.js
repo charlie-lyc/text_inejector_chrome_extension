@@ -1,32 +1,52 @@
-// 텍스트 주입 모드 여부
-// let injectMode = false;
-///////////////////////////
-
 let selectedElement = null;
-let inputElement = null;
 
-document.addEventListener(
-  "click",
-  (e) => {
+/* 클릭시 입력 태그 미리 감지: 불완전하게 작동 */
+// document.addEventListener("click", (e) => {
+//     if (selectedElement) {
+//       selectedElement.style.outline = "";
+//     }
+//     selectedElement = e.target.closest("input.nexainput");
+//     if (!selectedElement) return;
+//     e.preventDefault();
+//     e.stopPropagation();
+//     selectedElement.style.outline = "2px solid red";
+//   },
+//   true
+// );
+////////////////////////////////////////////////////////////////////////
 
-    // 텍스트 주입 모드 여부
-    // if (!injectMode) return;
-    ///////////////////////////
+/* 더불클릭시 입력 태그가 렌더링되는 Nexacro 특성에 대응: 잘 작동되지 않음 */
+// document.addEventListener("dblclick", (e) => {
+//     if (selectedElement) {
+//       selectedElement.style.outline = "";
+//     }
+//     const cell = e.target.closest(".GridCell, .BodyCell");
+//     if (!cell) return;
+//     // 렌더링 시간 부여
+//     setTimeout(() => {
+//       selectedElement = cell.qerySelector("input.nexainput");
+//       selectedElement.style.outline = "2px solid red";
+//     }, 50);
+//   }, 
+//   true
+// );
+////////////////////////////////////////////////////////////////////////
 
+/* 'focusin' 감지: 가장 강력하게 작동 */
+document.addEventListener("focusin", (e) => {
+    if (selectedElement) {
+      selectedElement.parentElement.style.outline = "";
+    }
+    if (!e.target.matches("input.nexainput")) return;
     e.preventDefault();
     e.stopPropagation();
-
-    // 이전 선택 해제
-    if (selectedElement) {
-      selectedElement.style.outline = "";
-    }
-    /////////////////////////////////////
-
     selectedElement = e.target;
-    selectedElement.style.outline = "2px solid red";
+    selectedElement.parentElement.style.outline = "2px solid red";
   },
   true
 );
+////////////////////////////////////////////////////////////////////////
+
 
 // ================================
 // 유틸 - 시작
@@ -65,72 +85,13 @@ async function typeLikeHuman(input, text) {
 // 유틸 - 끝
 // ================================
 
+
 chrome.runtime.onMessage.addListener((message) => {
 
   if (message.type === "SET_TEXT" && selectedElement) {
-      // 0. 원래 방식 : 클릭 대상에 텍스트 주입
-      // selectedElement.textContent = message.text;
 
-      ////////////////////////////////////////////////////
-      // Nexacro 에 대응 : 주입모드 없이 간략하게 수정
-      let inputElement = selectedElement.querySelector(".EditControl.celledit input.nexainput");
-      if (!inputElement) {
-        inputElement = selectedElement.querySelector("input.nexainput");
-        if (!inputElement) {
-          inputElement = selectedElement.parentElement.querySelector(".EditControl.celledit input.nexainput");
-          if (!inputElement) {
-            inputElement = selectedElement.parentElement.querySelector("input.nexainput");
-          }
-        }
-      }
-      typeLikeHuman(inputElement, message.text);
+      typeLikeHuman(selectedElement, message.text);
 
   }
-//////////////////////////////////////////////////////////////////////////////////////////
-
-    // switch (message.type) {
-    //     case "ENABLE_INJECT_MODE":
-    //         injectMode = true;
-    //         break;
-    //     case "DISABLE_INJECT_MODE":
-    //         injectMode = false;
-    //         // 선택 흔적 정리
-    //         if (selectedElement) {
-    //             selectedElement.style.outline = "";
-    //             selectedElement = null;
-    //         }
-    //         break;
-    //     case "SET_TEXT":
-    //         if (injectMode && selectedElement) {
-                // 0. 원래 방식 : 클릭 대상에 텍스트 주입
-                // selectedElement.textContent = message.text;
-
-                ////////////////////////////////////////////////////////////////////////
-                // 1. 임시 방편 : 근처에서 <input /> 찾기
-                // const inputElement = selectedElement.querySelector('input');
-                // if (inputElement) {
-                //     inputElement.value = message.text
-                // } else {
-                //     const secondChild = selectedElement.children[1];
-                //     if (secondChild) {
-                //         const inputChildElement = secondChild.querySelector('input');
-                //         if (inputChildElement) {
-                //             inputChildElement.value = message.text
-                //         }
-                //     }
-                // }
-
-                ////////////////////////////////////////////////////////////////////////
-                // 2. Nexacro 에 대응
-                // (1) 상세내역
-                // let inputElement = selectedElement.querySelector("input.nexainput");
-                // if (!inputElement) {
-                //     // (2) 검출성분
-                //     inputElement = selectedElement.parentElement.querySelector(".EditControl.celledit input.nexainput");
-                // }
-                // typeLikeHuman(inputElement, message.text);
-    //         }
-    //         break;
-    // }
 
 });
